@@ -15,8 +15,7 @@ floatfix
 \usepackage{bm}
 \usepackage{booktabs}
 \usepackage{dcolumn}
-\usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figures/}}
 
@@ -49,8 +48,8 @@ floatfix
 \date{\today}
 
 \begin{abstract}
-On a non-wetting substrate, the coalescence of two equal liquid drops releases surface energy that may cause the resulting drop to jump without external forcing, provided the drops are neither too viscous nor too heavy. Bridge formation creates a large neck curvature and hence a Laplace-pressure gradient drawing liquid inward. For freely suspended drops, this motion would be redistributed symmetrically into shape oscillations. However, the substrate breaks that symmetry by blocking downward motion and redirects part of the momentum upward. Using three-dimensional direct numerical simulations and scaling arguments, we determine when this redirected motion results in take-off.
-We find that the jumping/no-jumping transition is set by a capillary--viscous--gravity balance, namely by the late-recoil balance that also controls rebound inhibition of impacting drops. On the one hand, this balance explains the droplet arrest at a large enough Ohnesorge number $\Oh$. In the low-gravity limit, increasing $\Oh$ reduces the take-off velocity according to $U_j/\vgamma \propto (1-K\Oh)$, with $\vgamma=\sqrt{\gamma/(\rho R)}$ for an initial drop radius $R$ and a constant $K$. On the other hand, introducing gravity gives the second arrest mechanism.
+On a non-wetting substrate, the coalescence of two equal-sized liquid drops releases surface energy that may cause the coalesced drop to jump without external forcing, provided the drops are neither too viscous nor too heavy. Upon coalescence, a bridge forms between the two drops; its large neck curvature creates a Laplace-pressure gradient that draws liquid inward. For freely suspended drops, this motion would be redistributed symmetrically into shape oscillations. However, the substrate breaks that symmetry by blocking downward motion and redirects part of the momentum upward. Using three-dimensional direct numerical simulations and scaling arguments, we determine when this redirected motion results in take-off.
+We find that the jumping/no-jumping transition is set by a capillary--viscous--gravity balance, namely by the late-recoil balance that also controls rebound inhibition of impacting drops. On the one hand, this balance explains the droplet arrest at a large enough Ohnesorge number $\Oh$. In the low-gravity limit, increasing $\Oh$ reduces the take-off velocity according to $U_j/\vgamma \propto (1-\Oh/\Oh_c)$, with $\vgamma=\sqrt{\gamma/(\rho R)}$ for an initial drop radius $R$ and a critical Ohnesorge number $\Oh_c\simeq0.2$ at $\Bo=0$. On the other hand, introducing gravity gives the second arrest mechanism.
 Increasing the Bond number $\Bo$ (dimensionless weight), the combined phase boundary for equal drops on an ideal non-wetting substrate is $\Oh/0.2+\Bo/0.9=1$. We also rationalise the observed non-monotonic dimensional velocity, namely, that the small drops are viscously arrested, intermediate drops follow the inertio-capillary scale, and large drops are held down by weight. Coalescence-induced jumping is therefore the surface-energy-driven limit of substrate-mediated capillary recoil, with viscosity and gravity as the two essential controls.
 \end{abstract}
 
@@ -169,15 +168,16 @@ Capillarity sets the velocity, but the prefactor is not unity (see Section~\ref{
 \end{figure}
 
 Viscous stresses dissipate energy during bridge growth and recoil. For an inertio-capillary flow with velocity gradients of order $\vgamma/R$ over a volume of order $R^3$, the drop-scale contribution to the dissipated power is
-\[
+\begin{equation}
     \mathcal{P}_\eta \sim \mu\left(\frac{\vgamma}{R}\right)^2 R^3.
-\]
+    \label{eq:viscous_power}
+\end{equation}
 We express this loss as an effective resistance to the internal flow, $F_\eta\vgamma\sim\mathcal{P}_\eta$, giving
 \begin{equation}
     F_\eta \sim \frac{\mathcal{P}_\eta}{\vgamma} \sim \mu \frac{\vgamma}{R^2}R^3 \sim \mu\vgamma R.
     \label{eq:viscous_force}
 \end{equation}
-The same scale follows from the viscous stress acting over a drop-scale area, $F_\eta\sim\mu(\vgamma/R)R^2$. Compared with the capillary drive $F_\gamma\sim\gamma R$, this gives $F_\eta/F_\gamma\sim\Oh$. To relate this resistance to the take-off velocity, we use the flow-redirection model in Section~\ref{sec:scaling}. Taking the recoil duration to scale with $\taugamma$ and the redirection efficiency to be independent of $\Oh$ at leading order gives a linear viscous correction to the upward impulse, and hence to $U_j$. These assumptions motivate Eq.~\eqref{eq:velocity_oh}; its extension to the viscous cut-off is calibrated by the data. The drop-scale estimate does not include the dissipation associated with gradients that sharpen as $\Oh\to0$, discussed in Section~\ref{sec:energy}.
+The same scaling follows from the viscous stress acting over a drop-scale area, $F_\eta\sim\mu(\vgamma/R)R^2$. Compared with the capillary drive $F_\gamma\sim\gamma R$, this gives $F_\eta/F_\gamma\sim\Oh$. To relate this resistance to the take-off velocity, we use the flow-redirection model in Section~\ref{sec:scaling}. Taking the recoil duration to scale with $\taugamma$ and the redirection efficiency to be independent of $\Oh$ at leading order gives a linear viscous correction to the upward impulse, and hence to $U_j$. These assumptions motivate Eq.~\eqref{eq:velocity_oh}; its extension to the viscous cut-off is calibrated by the data. The drop-scale estimate does not include the dissipation associated with gradients that sharpen as $\Oh\to0$, discussed in Section~\ref{sec:energy}.
 
 At the cut-off measured (through the DNS), $\Oh_c(\Bo=0)\simeq0.2$, viscous stress dissipates the coalescence-induced motion before take-off. This value is lower than the order-one criterion one would obtain from a crude dimensional balance. The reason is that the conversion from capillary energy to centre-of-mass kinetic energy is already inefficient in the low-viscosity limit. The same inefficiency appears in the plateau value $U_0\simeq0.25$.
 
@@ -224,7 +224,7 @@ We use Eq.~\eqref{eq:force_balance_nd} to constrain the boundary to a straight l
 \end{equation}
 This relation is the proposed jump/no-jump boundary.
 
-The phase boundary specifies where $U_j$ vanishes but does not by itself determine the velocity away from it. Motivated by the approximately linear low-$\Bo$ dependence in Eq.~\eqref{eq:velocity_oh}, we use the signed distance from the two-parameter boundary as the simplest first-order near-threshold extension,
+The phase boundary specifies where $U_j$ vanishes but does not by itself determine the velocity away from it. Motivated by the approximately linear low-$\Bo$ dependence in Eq.~\eqref{eq:velocity_oh}, we use a linear function of the signed distance from the two-parameter boundary as a first-order near-threshold extension,
 \begin{equation}
     \frac{U_j}{\vgamma}\simeq U_0\left(1-\frac{\Oh}{\Oh_c(\Bo=0)}-\frac{\Bo}{\Bo_c(\Oh\to 0)}\right),
     \label{eq:velocity_two_parameter}
@@ -262,7 +262,7 @@ To analyse this limit, we decompose the energy into surface, kinetic, and dissip
     E_d(t) &= \int_0^t\int_V 2\mu_f(c)\bm{\mathcal{D}}:\bm{\mathcal{D}}\,\dd V\,\dd t'. \label{eq:dissipation_energy}
 \end{align}
 The volume integrals include both liquid and gas, with the phase-dependent density $\rho_f(c)$ and viscosity $\mu_f(c)$ defined in Section~\ref{sec:numerics}. Thus $E_k=E_k^{\ell}+E_k^g$ and $E_d=E_d^{\ell}+E_d^g$, where the superscripts denote the liquid and gas contributions.
-We take the surface energy $4\pi\gamma(2^{1/3}R)^2$ of the final spherical drop as the reference level. Thus $E_s$ measures the excess surface energy available for release, whose initial value is denoted by $E_0$.
+We have taken the surface energy $4\pi\gamma(2^{1/3}R)^2$ of the final spherical drop as the reference level. Thus $E_s$ measures the excess surface energy available for release, whose initial value is denoted by $E_0$.
 
 \begin{figure}[t]
     \centering
@@ -271,11 +271,11 @@ We take the surface energy $4\pi\gamma(2^{1/3}R)^2$ of the final spherical drop 
     \label{fig:energy_budget}
 \end{figure}
 
-Figure~\ref{fig:energy_budget}(a) shows the complete energy budget for the $\Oh=0.01$ case, normalised by the initial excess surface energy $E_0$. Panel (b) evaluates this budget at take-off and separates the centre-of-mass kinetic energy $E_{k,\mathrm{com}}=\tfrac{1}{2}mU_j^2$ from the internal kinetic energy $E_{k,\mathrm{int}}=E_k-E_{k,\mathrm{com}}$ over the completed $\Bo=0$ simulations. Here $m$ is the liquid mass, so $E_{k,\mathrm{int}}$ includes both internal liquid motion and the kinetic energy of the surrounding gas.
-As the bridge grows, surface energy decreases and kinetic energy rises; the latter is subsequently transferred into shape oscillations. Viscous dissipation accumulates throughout this interval. Dissipation at a finite $\Oh$ is not, by itself, anomalous. The analogous bouncing problem motivates examining whether a finite dissipated-energy fraction persists as $\Oh\to0^+$ \cite{sanjay2023bouncing,sanjay2025unifying}.
-The take-off time sets the interval over which this fraction accumulates. Figure~\ref{fig:phase_map}(b) shows that $t_j$ is nearly independent of $\Oh$ and $\Bo$ for $\Bo\le0.1$ and $10^{-3}\le\Oh\lesssim0.03$, so over this range the cases in Fig.~\ref{fig:energy_budget}(b) are compared after nearly the same recoil time. The plateau $E_d(t_j)/E_0\simeq0.25$ between $\Oh=10^{-3}$ and $4\times10^{-3}$ therefore corresponds to a nearly constant time-averaged dissipation rate $E_d(t_j)/t_j$. For $\Oh$-independent velocity gradients, a regular viscous contribution would instead decrease in proportion to $\Oh$. At larger $\Oh$, $E_d(t_j)/E_0$ reaches about one half near $\Oh=0.03$ while $t_j$ remains close to its low-$\Oh$ value: the additional loss comes from a larger dissipation rate, not from a longer recoil.
+Figure~\ref{fig:energy_budget}(a) shows the energy budget at $\Oh=0.01$, normalised by the initial excess surface energy $E_0$. Panel (b) separates the centre-of-mass kinetic energy $E_{k,\mathrm{com}}=\tfrac{1}{2}mU_j^2$ from the internal kinetic energy $E_{k,\mathrm{int}}=E_k-E_{k,\mathrm{com}}$ at take-off in the completed $\Bo=0$ simulations. Here $m$ is the liquid mass; $E_{k,\mathrm{int}}$ includes internal liquid motion and the kinetic energy of the surrounding gas.
+As the bridge grows, surface energy decreases and kinetic energy rises, subsequently feeding shape oscillations; viscous dissipation accumulates throughout. Dissipation at finite $\Oh$ is not by itself anomalous. The analogous bouncing problem motivates testing whether a finite dissipated-energy fraction persists as $\Oh\to0^+$ \cite{sanjay2023bouncing,sanjay2025unifying}.
+Figure~\ref{fig:phase_map}(b) shows that $t_j$ is nearly independent of $\Oh$ and $\Bo$ for $\Bo\le0.1$ and $10^{-3}\le\Oh\lesssim0.03$; over this range, Fig.~\ref{fig:energy_budget}(b) compares cases over nearly equal recoil times. The plateau $E_d(t_j)/E_0\simeq0.25$ between $\Oh=10^{-3}$ and $4\times10^{-3}$ thus implies a nearly constant time-averaged dissipation rate $E_d(t_j)/t_j$. For $\Oh$-independent velocity gradients, a regular viscous contribution would instead decrease in proportion to $\Oh$. At larger $\Oh$, $E_d(t_j)/E_0$ reaches about one half near $\Oh=0.03$ while $t_j$ remains close to its low-$\Oh$ value, indicating a larger dissipation rate rather than a longer recoil.
 
-The grid comparison in Fig.~\ref{fig:energy_budget}(b) shows that refinement does not remove the finite low-$\Oh$ loss. At $\Oh=10^{-3}$, the dissipated fractions on MAXlevel~9 and 10 are $E_d(t_j)/E_0\simeq0.259$ and $0.256$, respectively. The lower-$\Oh$ fractions remain more sensitive to resolution. Momentum and dissipation require separate convergence checks as volume-integrated momentum can converge before the squared velocity gradients in thin viscous layers. Stevens \textit{et al.}~\cite{stevens2010radial} illustrate the sensitivity of gradient-derived dissipation to under-resolution in Rayleigh--B\'enard convection. Following the boundary-layer resolution criterion described by Kayal \textit{et al.}~\cite{kayal2025focusing}, we estimate from the present simulations a lower limit $\Oh^*\simeq6\times10^{-5}$, below which physical and numerical dissipation cannot be distinguished reliably (see the shaded region in Fig.~\ref{fig:energy_budget}(b)). The finite viscous plateau on the finer grids supports the proposed dissipative anomaly, but the present simulations do not establish whether the dissipated fraction approaches a finite nonzero limit as $\Oh\to0^+$.
+Refinement does not remove the finite low-$\Oh$ loss in Fig.~\ref{fig:energy_budget}(b). At $\Oh=10^{-3}$, MAXlevel~9 and 10 give $E_d(t_j)/E_0\simeq0.259$ and $0.256$, respectively, but the lower-$\Oh$ fractions remain more sensitive to resolution. Convergence of volume-integrated momentum does not ensure convergence of dissipation, which depends on squared velocity gradients in thin viscous layers. Stevens \textit{et al.}~\cite{stevens2010radial} illustrate this sensitivity to under-resolution in Rayleigh--B\'enard convection. Using the boundary-layer resolution criterion of Kayal \textit{et al.}~\cite{kayal2025focusing}, we estimate a lower limit $\Oh^*\simeq6\times10^{-5}$, below which physical and numerical dissipation cannot be distinguished reliably (see the shaded region in Fig.~\ref{fig:energy_budget}(b)). The finite viscous plateau on the finer grids supports the proposed dissipative anomaly, but does not establish whether the dissipated fraction approaches a finite nonzero limit as $\Oh\to0^+$.
 
 We also note that these sinks are not distributed uniformly through the drop. At first contact, the small neck length scale produces large velocity gradients. Capillary waves travel over the free surface, leaving thin viscous layers in the liquid and gas, while residual shape oscillations exchange surface and internal kinetic energy before take-off. In each region, vanishing values of $\Oh$ in the dimensionless viscous dissipation rates $\tilde{\varepsilon}_\mu = 2\Oh\bm{\tilde{\mathcal{D}}}:\bm{\tilde{\mathcal{D}}}$ can be compensated by gradients that sharpen as $\mu$ decreases. This is the same singular mechanism class seen in retracting sheets, free-surface wave focusing, and low-viscosity drop rebound \cite{sanjay2022taylor,kayal2025focusing,sanjay2025unifying}. Finite viscous losses, together with energy retained in internal motion and deformation, account for the low-$\Oh$ velocity plateau $U_0\simeq0.25$.
 
@@ -310,7 +310,7 @@ An experimental low-$\Bo$ viscosity series would test Eq.~\eqref{eq:velocity_oh}
 
 
 \section*{Acknowledgements and Funding}
-\noindent\textbf{Acknowledgements.} We thank Andrea Prosperetti for illuminating discussions.
+\noindent\textbf{Acknowledgements.} This paper is dedicated to the memory of Andreas (Andy) Acrivos, who was a great man and a giant in fluid dynamics, and who taught us in many ways. We also thank Andrea Prosperetti for illuminating discussions.
 
 \noindent\textbf{Funding.} We acknowledge funding from the NWO-Canon grant FIP-II. This work was carried out on the national e-infrastructure of SURFsara, a subsidiary of SURF cooperation, the collaborative ICT organization for Dutch education and research. This work was sponsored by NWO - Domain Science for the use of supercomputer facilities. V.S. acknowledges start-up funding from Durham University.
 
